@@ -112,15 +112,43 @@
 
   # Install firefox.
   programs.firefox.enable = true;
-
+  virtualisation.docker.enable = true;
+  virtualisation.docker.enableOnBoot = true;
+  virtualisation.docker.daemon.settings = {
+    features = { buildkit = true; };
+  };
   # List packages installed in system profile. To search, run:
   # $ nix search wget
   environment.systemPackages = with pkgs; [
   #  vim # Do not forget to add an editor to edit configuration.nix! The Nano editor is also installed by default.
      	wget
-	neovim
-	git
-	
+	    neovim
+	    git
+      whitesur-gtk-theme
+	    whitesur-icon-theme
+      gcc
+      ghostty
+      gnumake
+      nmap
+      arp-scan
+      tmux      
+      python3
+      lua
+      nodejs
+      bun
+      starship
+      wineWowPackages.stable
+      winetricks
+      wireshark
+      tcpdump
+      marktext
+      libreoffice
+      mpv 
+      vlc
+      docker
+      podman
+      docker-compose
+      btop
   ];
   # Enable the OpenSSH daemon.
 
